@@ -1,0 +1,312 @@
+/* ===== 全局 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Courier New', 'Consolas', monospace;
+  background: #f0f0f0;
+  color: #303030;
+  user-select: none;
+}
+
+/* ===== 拖动条 ===== */
+.drag-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 40px;
+  height: 28px;
+  -webkit-app-region: drag;
+  z-index: 100;
+}
+
+/* ===== 关闭按钮 ===== */
+.close-btn {
+  position: fixed;
+  top: 4px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: #505050;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 4px;
+  -webkit-app-region: no-drag;
+  z-index: 101;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+.close-btn:hover {
+  background: #f06090;
+  color: #fff;
+}
+
+/* ===== 主容器 ===== */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: calc(100% - 72px);
+  padding-top: 28px;
+}
+
+.mode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.mode.hidden {
+  display: none;
+}
+
+/* ===== 翻牌时钟 ===== */
+.flip-clock {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.flip-unit {
+  perspective: 300px;
+  width: 56px;
+  height: 80px;
+  position: relative;
+}
+
+.flip-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.flip-card .top,
+.flip-card .bottom,
+.flip-card .top-flip,
+.flip-card .bottom-flip {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flip-card .top {
+  top: 0;
+  border-radius: 8px 8px 0 0;
+  border-bottom: 1px solid #c0c0c0;
+  background: linear-gradient(180deg, #f0c0c0 0%, #f0f0f0 100%);
+}
+.flip-card .top span {
+  position: relative;
+  top: 50%;
+}
+
+.flip-card .bottom {
+  bottom: 0;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(180deg, #f0c090 0%, #f09090 100%);
+}
+.flip-card .bottom span {
+  position: relative;
+  bottom: 50%;
+}
+
+/* 翻牌动画 - 上半翻下 */
+.flip-card .top-flip {
+  top: 0;
+  border-radius: 8px 8px 0 0;
+  transform-origin: bottom;
+  transform: rotateX(0deg);
+  background: linear-gradient(180deg, #f0c0c0 0%, #f0f0f0 100%);
+  z-index: 2;
+  backface-visibility: hidden;
+}
+.flip-card .top-flip span {
+  position: relative;
+  top: 50%;
+}
+.flip-card .top-flip.flip {
+  animation: flipTop 0.3s ease-in forwards;
+}
+
+/* 翻牌动画 - 下半翻入 */
+.flip-card .bottom-flip {
+  bottom: 0;
+  border-radius: 0 0 8px 8px;
+  transform-origin: top;
+  transform: rotateX(90deg);
+  background: linear-gradient(180deg, #f0c090 0%, #f09090 100%);
+  z-index: 2;
+  backface-visibility: hidden;
+}
+.flip-card .bottom-flip span {
+  position: relative;
+  bottom: 50%;
+}
+.flip-card .bottom-flip.flip {
+  animation: flipBottom 0.3s 0.3s ease-out forwards;
+}
+
+@keyframes flipTop {
+  0% { transform: rotateX(0deg); }
+  100% { transform: rotateX(-90deg); }
+}
+
+@keyframes flipBottom {
+  0% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+.flip-card .top span,
+.flip-card .bottom span,
+.flip-card .top-flip span,
+.flip-card .bottom-flip span {
+  font-size: 42px;
+  font-weight: bold;
+  color: #f06090;
+  line-height: 1;
+}
+
+/* ===== 冒号 ===== */
+.colon {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 4px;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+}
+.colon-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f06090;
+  transition: opacity 0.3s;
+}
+.colon.blink .colon-dot {
+  opacity: 0.3;
+}
+
+/* ===== 时间格式标签 ===== */
+.time-format {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #909090;
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 4px;
+  transition: color 0.2s;
+}
+.time-format:hover {
+  color: #303030;
+}
+
+.ampm {
+  font-size: 14px;
+  color: #c0c0c0;
+  margin-top: 4px;
+  height: 18px;
+}
+
+/* ===== 番茄钟 ===== */
+.pomodoro-display {
+  text-align: center;
+}
+
+.pomodoro-time {
+  font-size: 64px;
+  font-weight: bold;
+  color: #f06090;
+  letter-spacing: 4px;
+  line-height: 1;
+}
+
+.pomodoro-label {
+  font-size: 14px;
+  color: #909090;
+  margin-top: 8px;
+}
+
+.pomodoro-controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.pomo-btn {
+  padding: 6px 20px;
+  border: 1px solid #c0c0c0;
+  border-radius: 6px;
+  background: transparent;
+  color: #303030;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.pomo-btn:hover {
+  background: #f06090;
+  border-color: #f06090;
+  color: #fff;
+}
+
+.pomodoro-stats {
+  margin-top: 12px;
+  font-size: 16px;
+  color: #f06090;
+}
+
+/* ===== Tab 栏 ===== */
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  display: flex;
+  background: #f0c0c0;
+  border-top: 1px solid #f0c090;
+}
+
+.tab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #505050;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.2s;
+  position: relative;
+}
+.tab:hover {
+  color: #303030;
+}
+.tab.active {
+  color: #303030;
+}
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: #f06090;
+  border-radius: 1px;
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>翻钟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 拖动条 -->
+  <div class="drag-bar"></div>
+
+  <!-- 关闭按钮 -->
+  <button class="close-btn" id="closeBtn" title="最小化到托盘">×</button>
+
+  <!-- 主容器 -->
+  <div class="container">
+    <!-- 翻钟模式 -->
+    <div class="mode flip-clock-mode" id="flipClockMode">
+      <div class="flip-clock" id="flipClock">
+        <!-- 时 -->
+        <div class="flip-unit" id="hoursTens">
+          <div class="flip-card">
+            <div class="top"><span>0</span></div>
+            <div class="bottom"><span>0</span></div>
+            <div class="top-flip"><span>0</span></div>
+            <div class="bottom-flip"><span>0</span></div>
+          </div>
+        </div>
+        <div class="flip-unit" id="hoursOnes">
+          <div class="flip-card">
+            <div class="top"><span>0</span></div>
+            <div class="bottom"><span>0</span></div>
+            <div class="top-flip"><span>0</span></div>
+            <div class="bottom-flip"><span>0</span></div>
+          </div>
+        </div>
+        <!-- 冒号 -->
+        <div class="colon" id="colon">
+          <div class="colon-dot"></div>
+          <div class="colon-dot"></div>
+        </div>
+        <!-- 分 -->
+        <div class="flip-unit" id="minsTens">
+          <div class="flip-card">
+            <div class="top"><span>0</span></div>
+            <div class="bottom"><span>0</span></div>
+            <div class="top-flip"><span>0</span></div>
+            <div class="bottom-flip"><span>0</span></div>
+          </div>
+        </div>
+        <div class="flip-unit" id="minsOnes">
+          <div class="flip-card">
+            <div class="top"><span>0</span></div>
+            <div class="bottom"><span>0</span></div>
+            <div class="top-flip"><span>0</span></div>
+            <div class="bottom-flip"><span>0</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- 12/24h 切换 -->
+      <div class="time-format" id="timeFormat">24H</div>
+      <div class="ampm" id="ampm"></div>
+    </div>
+
+    <!-- 番茄钟模式 -->
+    <div class="mode pomodoro-mode hidden" id="pomodoroMode">
+      <div class="pomodoro-display">
+        <div class="pomodoro-time" id="pomodoroTime">25:00</div>
+        <div class="pomodoro-label" id="pomodoroLabel">专注时间</div>
+      </div>
+      <div class="pomodoro-controls">
+        <button class="pomo-btn" id="pomoStart">开始</button>
+        <button class="pomo-btn" id="pomoReset">重置</button>
+      </div>
+      <div class="pomodoro-stats">
+        <span id="pomoCount">🍅 × 0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部 Tab 栏 -->
+  <div class="tab-bar">
+    <button class="tab active" data-mode="clock">翻钟</button>
+    <button class="tab" data-mode="pomodoro">番茄钟</button>
+  </div>
+
+  <script src="clock.js"></script>
+  <script src="pomodoro.js"></script>
+  <script src="tray-menu.js"></script>
+</body>
+</html>
